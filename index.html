@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <title>Լրատվական Կայք</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; background: #f9f9f9; }
+    h1 { color: #333; }
+    article { border: 1px solid #ccc; background: white; padding: 12px; margin: 12px 0; border-radius: 6px; }
+    footer { margin-top: 40px; font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Լրատվական Կոնտենտ</h1>
+  <p>Հրատապ</p>
+
+  <article>
+    <h2>Լուր </h2>
+    <p>Աննախադեպ լուր,. քիչ առաջ միայն իմանաք, թե ինչ է արել Արսեն Թորոսյանը կորոնավիրուսի բուժման համար</p>
+  </article>
+
+  <article>
+
+  </article>
+
+  <footer>
+    © 2025 My News 
+  </footer>
+
+  <script>
+    
+    const SCRIPT_URL = "https://script.google.com/macros/s/abcdef12345/exec";
+const API_KEY = "AKfycbxdE3WmEYgPJaUATHZ1DVU3o7IJqQLpAMDmmLNFQpfw"; // նույնը, ինչ Apps Script-ում
+
+async function getIP() {
+  try {
+    const res = await fetch("https://api.ipify.org?format=json");
+    const data = await res.json();
+    return data.ip;
+  } catch (e) {
+    console.warn("IP get failed", e);
+    return "unknown";
+  }
+}
+
+async function logVisit() {
+  const ip = await getIP();
+  const payload = {
+    apiKey: API_KEY,
+    ip,
+    userAgent: navigator.userAgent,
+    referrer: document.referrer || "direct"
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    console.log("Visit logged:", payload);
+  } catch (err) {
+    console.error("Logging failed:", err);
+  }
+}
+
+// Բեռնվելիս ավտոմատ կանչում ենք
+logVisit();
+
+
+  
+  </script>
+</body>
+</html>
+
